@@ -54,7 +54,7 @@ function newChat() {
         <input v-model="query" placeholder="Search…" />
       </div>
 
-      <ul class="history-list">
+      <ul v-if="filtered.length" class="history-list">
         <li
           v-for="c in filtered"
           :key="c.id"
@@ -67,6 +67,11 @@ function newChat() {
           </div>
         </li>
       </ul>
+      <div v-else class="history-empty">
+        <Icon name="history" :size="20" />
+        <span>No chats yet</span>
+        <span class="hint">Click <b>+ New Chat</b> to start.</span>
+      </div>
     </div>
 
     <!-- Settings -->
@@ -182,6 +187,22 @@ function newChat() {
   flex-direction: column;
   gap: 2px;
 }
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+}
+.history-empty span:first-of-type { color: var(--text-muted); font-weight: 500; font-size: 13px; }
+.history-empty .hint { color: var(--text-dim); font-size: 11px; }
 .history-item {
   padding: 8px 10px;
   border-radius: var(--radius);

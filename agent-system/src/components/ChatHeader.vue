@@ -56,23 +56,15 @@ watch(() => chat.currentId, () => { editing.value = false })
         </button>
       </div>
     </div>
-
-    <div class="toolbar">
-      <button class="new-tab">
-        <Icon name="plus" :size="14" />
-        <span>New tab</span>
-      </button>
-    </div>
   </header>
 </template>
 
 <style scoped>
 .chat-header {
-  padding: 18px 28px 12px;
+  padding: 18px 28px;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 14px;
   background: var(--bg);
 }
 .title-row {
@@ -109,26 +101,4 @@ watch(() => chat.currentId, () => { editing.value = false })
 .edit-btn { width: 28px; height: 28px; }
 
 .actions { display: flex; align-items: center; gap: 2px; }
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.new-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius);
-  background: var(--bg-elev-2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
-  transition: background 0.12s, border-color 0.12s;
-}
-.new-tab:hover { background: var(--bg-hover); border-color: var(--border-strong); }
 </style>

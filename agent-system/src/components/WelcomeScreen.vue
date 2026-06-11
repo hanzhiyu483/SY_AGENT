@@ -1,14 +1,21 @@
 <script setup>
-defineProps({
-  title: { type: String, required: true }
-})
+import { useChatStore } from '../stores/chat'
+import Icon from './Icon.vue'
+
+const chat = useChatStore()
 
 const suggestions = [
-  { icon: 'sparkle', label: 'Explain a concept',        text: 'Explain quantum entanglement in simple terms.' },
-  { icon: 'list',    label: 'Summarize a topic',         text: 'Summarize the current state of AI agent research.' },
-  { icon: 'bolt',    label: 'Brainstorm ideas',          text: 'Give me 5 product names for a focus timer app.' },
-  { icon: 'history', label: 'Plan a workflow',           text: 'Plan a 7-day launch checklist for a small SaaS.' }
+  { icon: 'sparkle', text: 'Explain quantum entanglement in simple terms.' },
+  { icon: 'list',    text: 'Summarize the current state of AI agent research.' },
+  { icon: 'bolt',    text: 'Give me 5 product names for a focus timer app.' },
+  { icon: 'history', text: 'Plan a 7-day launch checklist for a small SaaS.' }
 ]
+
+function start(text) {
+  // Make sure we have a conversation selected, then send the prompt.
+  if (!chat.current) chat.createConversation(text)
+  chat.sendMessage(text)
+}
 </script>
 
 <template>
@@ -16,11 +23,11 @@ const suggestions = [
     <div class="welcome-mark">
       <div class="logo-mark"><span>SY</span></div>
     </div>
-    <h2>How can I help you today, {{ title }}?</h2>
+    <h2>How can I help you today?</h2>
     <p class="sub">Pick a starter prompt or just type your question below.</p>
 
     <div class="suggest-grid">
-      <button v-for="(s, i) in suggestions" :key="i" class="suggest">
+      <button v-for="(s, i) in suggestions" :key="i" class="suggest" @click="start(s.text)">
         <span class="s-icon">
           <Icon :name="s.icon" :size="16" />
         </span>
@@ -29,11 +36,6 @@ const suggestions = [
     </div>
   </div>
 </template>
-
-<script>
-import Icon from './Icon.vue'
-export default { components: { Icon } }
-</script>
 
 <style scoped>
 .welcome {

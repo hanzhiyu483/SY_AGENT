@@ -43,7 +43,7 @@ function onKey(e) {
       <div class="input-actions">
         <div class="left">
           <label
-            class="deep-think-pill"
+            class="mode-pill deep-think"
             :class="{ on: chat.deepThink }"
             title="Enables deeper reasoning and more thorough analysis."
           >
@@ -54,6 +54,19 @@ function onKey(e) {
               <span class="mini-thumb" />
             </span>
           </label>
+          <label
+            class="mode-pill test-error"
+            :class="{ on: chat.simulateError }"
+            title="Force the next AI reply to fail so you can see the error UI."
+          >
+            <Icon name="bolt" :size="13" />
+            <span>Test error</span>
+            <span class="mini-track">
+              <input type="checkbox" :checked="chat.simulateError" @change="chat.toggleSimulateError()" />
+              <span class="mini-thumb" />
+            </span>
+          </label>
+          <span class="action-sep" />
           <button class="icon-btn" title="Attach"><Icon name="paperclip" :size="16" /></button>
           <button class="icon-btn" title="Tools"><Icon name="bolt" :size="16" /></button>
         </div>
@@ -104,9 +117,16 @@ textarea::placeholder { color: var(--text-dim); }
   align-items: center;
   justify-content: space-between;
 }
-.left { display: flex; align-items: center; gap: 4px; }
+.left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 
-.deep-think-pill {
+.action-sep {
+  width: 1px; height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.mode-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -121,11 +141,16 @@ textarea::placeholder { color: var(--text-dim); }
   user-select: none;
   transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
-.deep-think-pill:hover { background: var(--bg-hover); color: var(--text); }
-.deep-think-pill.on {
+.mode-pill:hover { background: var(--bg-hover); color: var(--text); }
+.mode-pill.on.deep-think {
   background: rgba(123,140,255,0.14);
   border-color: rgba(123,140,255,0.35);
   color: var(--accent);
+}
+.mode-pill.on.test-error {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: var(--danger);
 }
 .mini-track {
   position: relative;
@@ -146,8 +171,9 @@ textarea::placeholder { color: var(--text-dim); }
   transition: transform 0.15s, background 0.15s;
   pointer-events: none;
 }
-.deep-think-pill.on .mini-track { background: var(--accent); border-color: var(--accent); }
-.deep-think-pill.on .mini-thumb { transform: translateX(10px); background: #fff; }
+.mode-pill.on.deep-think .mini-track  { background: var(--accent); border-color: var(--accent); }
+.mode-pill.on.test-error .mini-track { background: var(--danger); border-color: var(--danger); }
+.mode-pill.on .mini-thumb { transform: translateX(10px); background: #fff; }
 
 .send-btn {
   width: 34px; height: 34px;
